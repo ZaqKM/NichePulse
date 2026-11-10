@@ -12,6 +12,7 @@ import Validator from '@/pages/Validator';
 import ThumbnailValidator from '@/pages/ThumbnailValidator';
 import TitleValidator from '@/pages/TitleValidator';
 import ScriptValidator from '@/pages/ScriptValidator';
+import ScriptTranscriber from '@/pages/ScriptTranscriber';
 import History from '@/pages/History';
 import ValidationDetail from '@/pages/ValidationDetail';
 import Settings from '@/pages/Settings';
@@ -48,6 +49,7 @@ const AuthenticatedApp = () => {
         <Route path="/thumbnails" element={<ThumbnailValidator />} />
         <Route path="/titles" element={<TitleValidator />} />
         <Route path="/scripts" element={<ScriptValidator />} />
+        <Route path="/transcripts" element={<ScriptTranscriber />} />
         <Route path="/history" element={<History />} />
         <Route path="/validation/:id" element={<ValidationDetail />} />
         <Route path="/settings" element={<Settings />} />

@@ -1,0 +1,50 @@
+{
+  "name": "Transcripts",
+  "type": "object",
+  "properties": {
+    "video_url": {
+      "type": "string"
+    },
+    "video_id": {
+      "type": "string"
+    },
+    "video_title": {
+      "type": "string"
+    },
+    "channel_name": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "transcript": {
+      "type": "string"
+    },
+    "word_count": {
+      "type": "number"
+    },
+    "char_count": {
+      "type": "number"
+    },
+    "truncated": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "video_url"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {}
+  }
+}

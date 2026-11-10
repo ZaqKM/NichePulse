@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { AlertCircle } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import ScriptInput from "@/components/script/ScriptInput";
@@ -12,6 +13,17 @@ export default function ScriptValidator() {
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
   const [check, setCheck] = useState(null);
+  const location = useLocation();
+
+  // A transcript sent from the Script Transcriber drops straight in here.
+  useEffect(() => {
+    const incoming = location.state?.transcript;
+    if (!incoming) return;
+    setScript(incoming);
+    if (location.state?.minutes) setMinutes(String(location.state.minutes));
+    setStatus("idle");
+    setCheck(null);
+  }, [location.state]);
 
   const handleAnalyse = async (event) => {
     event.preventDefault();
