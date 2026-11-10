@@ -1,0 +1,81 @@
+{
+  "name": "TitleChecks",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "score": {
+      "type": "number"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "Strong",
+        "Solid",
+        "Weak"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ]
+    },
+    "shape_pass": {
+      "type": "boolean"
+    },
+    "shape_reason": {
+      "type": "string"
+    },
+    "enforcement_pass": {
+      "type": "boolean"
+    },
+    "enforcement_phrase": {
+      "type": "string"
+    },
+    "enforcement_reason": {
+      "type": "string"
+    },
+    "second_person_pass": {
+      "type": "boolean"
+    },
+    "second_person_reason": {
+      "type": "string"
+    },
+    "specificity_pass": {
+      "type": "boolean"
+    },
+    "specificity_reason": {
+      "type": "string"
+    },
+    "critique": {
+      "type": "string"
+    },
+    "rewrites": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ai_model": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {}
+  }
+}
