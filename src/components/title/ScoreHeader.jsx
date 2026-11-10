@@ -38,6 +38,11 @@ export default function ScoreHeader({ check }) {
               The title
             </div>
             <p className="mt-1 text-[14px] leading-relaxed text-white">“{check.title}”</p>
+            {check.search_query && (
+              <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.16em] text-white/35">
+                judged against the top 10 results for “{check.search_query}”
+              </p>
+            )}
           </div>
           {check.critique && (
             <div className="border-t border-white/10 pt-3">

@@ -32,6 +32,10 @@ export default function EmptyState() {
           “9 Most Shocking Fish You Must See”
         </p>
       </div>
+      <p className="mt-4 border-t border-border pt-3 text-[12px] leading-relaxed text-muted-foreground">
+        Every check also pulls the top 10 results for your title's own topic and scores it against the
+        patterns those winners share — the score reflects what your niche rewards, not a generic rule.
+      </p>
     </section>
   );
 }

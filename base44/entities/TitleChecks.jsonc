@@ -21,6 +21,52 @@
         "red"
       ]
     },
+    "search_query": {
+      "type": "string"
+    },
+    "patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "count": {
+            "type": "number"
+          },
+          "of": {
+            "type": "number"
+          },
+          "example": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "competitors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "views": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "pattern_matches": {
+      "type": "number"
+    },
+    "pattern_total": {
+      "type": "number"
+    },
     "shape_pass": {
       "type": "boolean"
     },
