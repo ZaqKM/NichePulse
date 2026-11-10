@@ -1,5 +1,5 @@
 {
-  "name": "ChannelValidation",
+  "name": "NicheChecks",
   "type": "object",
   "properties": {
     "channel_url": {

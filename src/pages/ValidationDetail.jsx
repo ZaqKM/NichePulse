@@ -14,7 +14,7 @@ export default function ValidationDetail() {
   useEffect(() => {
     (async () => {
       try {
-        const record = await base44.entities.ChannelValidation.get(id);
+        const record = await base44.entities.NicheChecks.get(id);
         const children = await base44.entities.ValidatedVideo.filter({ validation_id: id });
         setValidation(record);
         setVideos(

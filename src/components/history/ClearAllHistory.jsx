@@ -19,7 +19,7 @@ export default function ClearAllHistory({ count, onCleared }) {
   const clearAll = async () => {
     setSaving(true);
     await base44.entities.ValidatedVideo.deleteMany({});
-    await base44.entities.ChannelValidation.deleteMany({});
+    await base44.entities.NicheChecks.deleteMany({});
     onCleared();
   };
 

@@ -18,7 +18,7 @@ export default function Validator() {
   const [recent, setRecent] = useState([]);
 
   const loadRecent = async () => {
-    const page = await base44.entities.ChannelValidation.list({
+    const page = await base44.entities.NicheChecks.list({
       sort: "-created_date",
       limit: 6,
     });

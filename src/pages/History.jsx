@@ -13,7 +13,7 @@ export default function History() {
 
   useEffect(() => {
     (async () => {
-      const page = await base44.entities.ChannelValidation.list({
+      const page = await base44.entities.NicheChecks.list({
         sort: "-created_date",
         limit: 100,
       });

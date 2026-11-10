@@ -264,7 +264,7 @@ export default async function (req) {
 
     const base44 = createClientFromRequest(req);
 
-    const validation = await base44.asServiceRole.entities.ChannelValidation.create({
+    const validation = await base44.asServiceRole.entities.NicheChecks.create({
       channel_url: rawUrl,
       youtube_channel_id: channel.id,
       channel_name: channel?.snippet?.title || 'Unknown channel',

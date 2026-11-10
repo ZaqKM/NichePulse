@@ -19,7 +19,7 @@ export default function RowDelete({ item, onDeleted }) {
   const remove = async () => {
     setSaving(true);
     await base44.entities.ValidatedVideo.deleteMany({ validation_id: item.id });
-    await base44.entities.ChannelValidation.delete(item.id);
+    await base44.entities.NicheChecks.delete(item.id);
     onDeleted(item.id);
   };
 
