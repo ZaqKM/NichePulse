@@ -11,6 +11,8 @@ import AppLayout from '@/components/AppLayout';
 import Validator from '@/pages/Validator';
 import History from '@/pages/History';
 import ValidationDetail from '@/pages/ValidationDetail';
+import Settings from '@/pages/Settings';
+import { ThemeProvider } from '@/lib/theme';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -42,6 +44,7 @@ const AuthenticatedApp = () => {
         <Route path="/" element={<Validator />} />
         <Route path="/history" element={<History />} />
         <Route path="/validation/:id" element={<ValidationDetail />} />
+        <Route path="/settings" element={<Settings />} />
         <Route path="*" element={<PageNotFound />} />
       </Routes>
     </AppLayout>
@@ -52,15 +55,17 @@ const AuthenticatedApp = () => {
 function App() {
 
   return (
-    <AuthProvider>
-      <QueryClientProvider client={queryClientInstance}>
-        <Router>
-          <ScrollToTop />
-          <AuthenticatedApp />
-        </Router>
-        <Toaster />
-      </QueryClientProvider>
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <QueryClientProvider client={queryClientInstance}>
+          <Router>
+            <ScrollToTop />
+            <AuthenticatedApp />
+          </Router>
+          <Toaster />
+        </QueryClientProvider>
+      </AuthProvider>
+    </ThemeProvider>
   )
 }
 

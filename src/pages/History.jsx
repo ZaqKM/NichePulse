@@ -99,8 +99,8 @@ export default function History() {
                     <span
                       className={
                         item.consistency_pass
-                          ? "text-emerald-700"
-                          : "text-rose-700"
+                          ? "text-emerald-700 dark:text-emerald-400"
+                          : "text-rose-700 dark:text-rose-400"
                       }
                     >
                       {item.consistency_pass ? "pass" : "fail"}

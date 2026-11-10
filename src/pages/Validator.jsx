@@ -88,11 +88,11 @@ export default function Validator() {
       </section>
 
       {status === "error" && (
-        <div className="flex items-start gap-2.5 rounded-2xl border border-rose-200 bg-rose-50 p-4">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+        <div className="flex items-start gap-2.5 rounded-2xl border border-rose-200 bg-rose-50 p-4 dark:border-rose-500/30 dark:bg-rose-500/10">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
           <div>
-            <p className="text-[13px] font-medium text-rose-900">Validation failed</p>
-            <p className="mt-0.5 text-[12.5px] leading-relaxed text-rose-800/80">{error}</p>
+            <p className="text-[13px] font-medium text-rose-900 dark:text-rose-200">Validation failed</p>
+            <p className="mt-0.5 text-[12.5px] leading-relaxed text-rose-800/80 dark:text-rose-200/80">{error}</p>
           </div>
         </div>
       )}

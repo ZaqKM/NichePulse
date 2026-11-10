@@ -7,6 +7,7 @@ const LOGO = "https://media.base44.com/images/public/6af392594ad04d7d01a09fed/8a
 const NAV = [
   { label: "Validator", to: "/" },
   { label: "History", to: "/history" },
+  { label: "Settings", to: "/settings" },
 ];
 
 export default function AppLayout({ children }) {

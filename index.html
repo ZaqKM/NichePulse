@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="https://base44.com/logo_v2.svg" />
@@ -13,6 +13,16 @@
     />
     <meta name="description" content="NichePulse — validate faceless YouTube niches with real channel age and median view data." />
     <title>NichePulse · YouTube Second Brain</title>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("nichepulse-theme") === "light") {
+            document.documentElement.classList.remove("dark");
+            document.documentElement.style.colorScheme = "light";
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

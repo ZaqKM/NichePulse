@@ -67,7 +67,7 @@ export default function ViewBarStrip({ videos = [], median = 0 }) {
             median {formatViews(median)}
           </div>
           <div
-            className="pointer-events-none absolute right-0 z-20 -translate-y-1/2 rounded bg-card/90 px-1 font-mono text-[9px] uppercase tracking-[0.12em] text-rose-600"
+            className="pointer-events-none absolute right-0 z-20 -translate-y-1/2 rounded bg-card/90 px-1 font-mono text-[9px] uppercase tracking-[0.12em] text-rose-600 dark:text-rose-400"
             style={{ bottom: `${thirdPct}%` }}
           >
             1/3 line {formatViews(third)}

@@ -31,7 +31,7 @@ export default function RowDelete({ item, onDeleted }) {
           disabled={saving}
           aria-label={`Delete ${item.channel_name}`}
           title="Delete this validation"
-          className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50"
+          className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50 dark:hover:bg-rose-500/15 dark:hover:text-rose-400"
         >
           {saving ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
