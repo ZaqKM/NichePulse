@@ -28,7 +28,9 @@ const IOS_HEADERS = {
 // Last-resort mirrors: only instances that still proxy a readable caption file.
 const PIPED_INSTANCES = ['https://api.piped.private.coffee', 'https://pipedapi.ducks.party'];
 
-const MAX_SAVED_CHARS = 60000;
+// Entity text fields reject anything past 20,000 characters, so the saved record
+// keeps the opening of very long tracks. The full text still goes back to the page.
+const MAX_SAVED_CHARS = 18000;
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 
