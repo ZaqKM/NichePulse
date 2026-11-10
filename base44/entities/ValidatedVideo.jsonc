@@ -1,0 +1,49 @@
+{
+  "name": "ValidatedVideo",
+  "type": "object",
+  "properties": {
+    "validation_id": {
+      "type": "string"
+    },
+    "video_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "view_count": {
+      "type": "number"
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "is_underperformer": {
+      "type": "boolean"
+    },
+    "is_collab": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "validation_id"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -7,6 +7,10 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
 // Add page imports here
+import AppLayout from '@/components/AppLayout';
+import Validator from '@/pages/Validator';
+import History from '@/pages/History';
+import ValidationDetail from '@/pages/ValidationDetail';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -33,10 +37,14 @@ const AuthenticatedApp = () => {
 
   // Render the main app
   return (
-    <Routes>
-      {/* Add your page Route elements here */}
-      <Route path="*" element={<PageNotFound />} />
-    </Routes>
+    <AppLayout>
+      <Routes>
+        <Route path="/" element={<Validator />} />
+        <Route path="/history" element={<History />} />
+        <Route path="/validation/:id" element={<ValidationDetail />} />
+        <Route path="*" element={<PageNotFound />} />
+      </Routes>
+    </AppLayout>
   );
 };
 

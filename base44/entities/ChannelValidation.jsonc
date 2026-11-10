@@ -1,0 +1,122 @@
+{
+  "name": "ChannelValidation",
+  "type": "object",
+  "properties": {
+    "channel_url": {
+      "type": "string"
+    },
+    "youtube_channel_id": {
+      "type": "string"
+    },
+    "channel_name": {
+      "type": "string"
+    },
+    "channel_handle": {
+      "type": "string"
+    },
+    "thumbnail_url": {
+      "type": "string"
+    },
+    "first_upload_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "channel_age_days": {
+      "type": "number"
+    },
+    "age_grade": {
+      "type": "string",
+      "enum": [
+        "S+",
+        "Amazing",
+        "Great",
+        "Maybe",
+        "Fail"
+      ],
+      "enumColors": [
+        "green",
+        "green",
+        "yellow",
+        "yellow",
+        "red"
+      ]
+    },
+    "age_capped": {
+      "type": "boolean"
+    },
+    "uploads_scanned": {
+      "type": "number"
+    },
+    "sample_size": {
+      "type": "number"
+    },
+    "median_views": {
+      "type": "number"
+    },
+    "mean_views": {
+      "type": "number"
+    },
+    "underperformer_count": {
+      "type": "number"
+    },
+    "underperformer_ratio": {
+      "type": "number"
+    },
+    "consistency_pass": {
+      "type": "boolean"
+    },
+    "is_verified": {
+      "type": "boolean"
+    },
+    "collab_video_count": {
+      "type": "number"
+    },
+    "collab_ratio": {
+      "type": "number"
+    },
+    "warning_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "overall_grade": {
+      "type": "string",
+      "enum": [
+        "S+",
+        "Amazing",
+        "Great",
+        "Maybe",
+        "Fail"
+      ],
+      "enumColors": [
+        "green",
+        "green",
+        "yellow",
+        "yellow",
+        "red"
+      ]
+    }
+  },
+  "required": [
+    "channel_url"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
