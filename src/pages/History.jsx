@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import GradeChip from "@/components/GradeChip";
+import RowDelete from "@/components/history/RowDelete";
+import ClearAllHistory from "@/components/history/ClearAllHistory";
 import { formatAge, formatViews, timeAgo } from "@/lib/format";
 
 export default function History() {
@@ -20,18 +22,26 @@ export default function History() {
     })();
   }, []);
 
+  const handleDeleted = (id) => setItems((prev) => prev.filter((item) => item.id !== id));
+  const handleCleared = () => setItems([]);
+
   return (
     <div className="space-y-6">
-      <section>
-        <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-          History
+      <section className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+            History
+          </div>
+          <h1 className="mt-2 font-heading text-[26px] font-semibold tracking-tight sm:text-[30px]">
+            Every niche you have checked
+          </h1>
+          <p className="mt-2 max-w-lg text-[13px] leading-relaxed text-muted-foreground">
+            Open a past validation to see the full report, then re-run it to watch the niche age.
+          </p>
         </div>
-        <h1 className="mt-2 font-heading text-[26px] font-semibold tracking-tight sm:text-[30px]">
-          Every niche you have checked
-        </h1>
-        <p className="mt-2 max-w-lg text-[13px] leading-relaxed text-muted-foreground">
-          Open a past validation to see the full report, then re-run it to watch the niche age.
-        </p>
+        {!loading && items.length > 0 && (
+          <ClearAllHistory count={items.length} onCleared={handleCleared} />
+        )}
       </section>
 
       {loading ? (
@@ -57,20 +67,21 @@ export default function History() {
         </div>
       ) : (
         <div className="overflow-hidden rounded-2xl border border-border bg-card">
-          <div className="hidden grid-cols-[minmax(0,1fr)_88px_88px_88px_88px_44px] gap-3 border-b border-border px-5 py-2.5 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground sm:grid">
-            <span>Channel</span>
-            <span className="text-right">Age</span>
-            <span className="text-right">Median</span>
-            <span className="text-right">1/3 rule</span>
-            <span className="text-right">Grade</span>
-            <span />
+          <div className="hidden items-center gap-3 border-b border-border py-2.5 pl-5 pr-3 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground sm:flex">
+            <span className="min-w-0 flex-1">Channel</span>
+            <span className="w-[88px] text-right">Age</span>
+            <span className="w-[88px] text-right">Median</span>
+            <span className="w-[88px] text-right">1/3 rule</span>
+            <span className="w-[88px] text-right">Grade</span>
+            <span className="w-[44px]" />
+            <span className="w-9 shrink-0" />
           </div>
           <ul className="divide-y divide-border">
             {items.map((item) => (
-              <li key={item.id}>
+              <li key={item.id} className="flex items-center pr-3">
                 <Link
                   to={`/validation/${item.id}`}
-                  className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 py-3.5 transition-colors hover:bg-secondary/50 sm:grid-cols-[minmax(0,1fr)_88px_88px_88px_88px_44px]"
+                  className="group grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-3.5 pl-5 pr-1 transition-colors hover:bg-secondary/50 sm:grid-cols-[minmax(0,1fr)_88px_88px_88px_88px_44px]"
                 >
                   <div className="min-w-0">
                     <div className="truncate text-[13.5px] font-medium">{item.channel_name}</div>
@@ -100,6 +111,9 @@ export default function History() {
                   </div>
                   <ArrowRight className="h-3.5 w-3.5 justify-self-end text-muted-foreground/50 transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
                 </Link>
+                <div className="ml-1 w-9 shrink-0">
+                  <RowDelete item={item} onDeleted={handleDeleted} />
+                </div>
               </li>
             ))}
           </ul>
