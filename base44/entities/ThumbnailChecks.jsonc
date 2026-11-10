@@ -1,0 +1,127 @@
+{
+  "name": "ThumbnailChecks",
+  "type": "object",
+  "properties": {
+    "video_url": {
+      "type": "string"
+    },
+    "video_id": {
+      "type": "string"
+    },
+    "video_title": {
+      "type": "string"
+    },
+    "channel_name": {
+      "type": "string"
+    },
+    "thumbnail_url": {
+      "type": "string"
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "golden_score": {
+      "type": "number"
+    },
+    "golden_reason": {
+      "type": "string"
+    },
+    "guessed_topic": {
+      "type": "string"
+    },
+    "guess_match": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "close",
+        "no"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ]
+    },
+    "text_read": {
+      "type": "string"
+    },
+    "text_word_count": {
+      "type": "number"
+    },
+    "text_restates_title": {
+      "type": "boolean"
+    },
+    "text_score": {
+      "type": "number"
+    },
+    "text_reason": {
+      "type": "string"
+    },
+    "subject_count": {
+      "type": "number"
+    },
+    "subjects_score": {
+      "type": "number"
+    },
+    "subjects_reason": {
+      "type": "string"
+    },
+    "scale_score": {
+      "type": "number"
+    },
+    "scale_reason": {
+      "type": "string"
+    },
+    "color_score": {
+      "type": "number"
+    },
+    "color_reason": {
+      "type": "string"
+    },
+    "colors_detected": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "overall_score": {
+      "type": "number"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "Strong",
+        "Solid",
+        "Weak"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ]
+    },
+    "top_fix": {
+      "type": "string"
+    },
+    "ai_model": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "video_url"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {}
+  }
+}

@@ -1,5 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
-import { Compass, History as HistoryIcon, Settings as SettingsIcon } from "lucide-react";
+import { Compass, Frame, History as HistoryIcon, Settings as SettingsIcon } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/utils";
 
@@ -7,6 +7,7 @@ const LOGO = "https://media.base44.com/images/public/6af392594ad04d7d01a09fed/8a
 
 const NAV = [
   { label: "Validator", to: "/", icon: Compass },
+  { label: "Thumbnails", to: "/thumbnails", icon: Frame },
   { label: "History", to: "/history", icon: HistoryIcon },
   { label: "Settings", to: "/settings", icon: SettingsIcon },
 ];
