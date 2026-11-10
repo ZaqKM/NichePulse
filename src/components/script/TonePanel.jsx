@@ -1,0 +1,29 @@
+export default function TonePanel({ check }) {
+  const essay = Boolean(check.tone_essay);
+
+  return (
+    <section className="rounded-2xl border border-border bg-card p-5">
+      <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+        Entertainment vs essay
+      </div>
+
+      <span
+        className={
+          essay
+            ? "mt-3 inline-flex rounded-full border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-rose-600 dark:text-rose-400"
+            : "mt-3 inline-flex rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400"
+        }
+      >
+        {essay ? "Reads like an essay" : "Paced to entertain"}
+      </span>
+
+      <p className="mt-3 text-[12.5px] leading-relaxed text-muted-foreground">
+        {check.tone_reason || "No verdict returned."}
+      </p>
+
+      <p className="mt-3 border-t border-border pt-2.5 font-mono text-[9px] uppercase leading-relaxed tracking-[0.14em] text-muted-foreground/70">
+        correct but flat is the failure mode
+      </p>
+    </section>
+  );
+}

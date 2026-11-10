@@ -1,0 +1,132 @@
+{
+  "name": "ScriptChecks",
+  "type": "object",
+  "properties": {
+    "script_excerpt": {
+      "type": "string"
+    },
+    "word_count": {
+      "type": "number"
+    },
+    "length_minutes": {
+      "type": "number"
+    },
+    "truncated": {
+      "type": "boolean"
+    },
+    "tone_essay": {
+      "type": "boolean"
+    },
+    "tone_reason": {
+      "type": "string"
+    },
+    "hook_score": {
+      "type": "number"
+    },
+    "hook_verdict": {
+      "type": "string",
+      "enum": [
+        "Strong",
+        "Workable",
+        "Weak"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ]
+    },
+    "hook_reason": {
+      "type": "string"
+    },
+    "drop_offs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "line": {
+            "type": "string"
+          },
+          "issue": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "drivers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "strength": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "predicted_avd": {
+      "type": "number"
+    },
+    "avd_low": {
+      "type": "number"
+    },
+    "avd_high": {
+      "type": "number"
+    },
+    "target_good": {
+      "type": "number"
+    },
+    "target_great": {
+      "type": "number"
+    },
+    "clears_good": {
+      "type": "boolean"
+    },
+    "avd_reason": {
+      "type": "string"
+    },
+    "edits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "edit": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ai_model": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "length_minutes"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {}
+  }
+}

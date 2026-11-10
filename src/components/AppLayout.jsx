@@ -1,5 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
-import { Compass, Frame, History as HistoryIcon, Settings as SettingsIcon, Type as TypeIcon } from "lucide-react";
+import { Compass, Frame, History as HistoryIcon, ScrollText, Settings as SettingsIcon, Type as TypeIcon } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/utils";
 
@@ -9,6 +9,7 @@ const NAV = [
   { label: "Validator", to: "/", icon: Compass },
   { label: "Thumbnails", to: "/thumbnails", icon: Frame },
   { label: "Titles", to: "/titles", icon: TypeIcon },
+  { label: "Scripts", to: "/scripts", icon: ScrollText },
   { label: "History", to: "/history", icon: HistoryIcon },
   { label: "Settings", to: "/settings", icon: SettingsIcon },
 ];
