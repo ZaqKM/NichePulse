@@ -1,0 +1,126 @@
+{
+  "name": "CompetitorReports",
+  "type": "object",
+  "properties": {
+    "channel_url": {
+      "type": "string"
+    },
+    "youtube_channel_id": {
+      "type": "string"
+    },
+    "channel_name": {
+      "type": "string"
+    },
+    "channel_handle": {
+      "type": "string"
+    },
+    "thumbnail_url": {
+      "type": "string"
+    },
+    "subscribers": {
+      "type": "number"
+    },
+    "subscribers_hidden": {
+      "type": "boolean"
+    },
+    "total_views": {
+      "type": "number"
+    },
+    "video_count": {
+      "type": "number"
+    },
+    "first_upload_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "channel_age_days": {
+      "type": "number"
+    },
+    "age_capped": {
+      "type": "boolean"
+    },
+    "sample_size": {
+      "type": "number"
+    },
+    "median_views": {
+      "type": "number"
+    },
+    "uploads_per_month": {
+      "type": "number"
+    },
+    "avg_duration_minutes": {
+      "type": "number"
+    },
+    "long_form_share": {
+      "type": "number"
+    },
+    "niche": {
+      "type": "string"
+    },
+    "sub_niche": {
+      "type": "string"
+    },
+    "audience": {
+      "type": "string"
+    },
+    "rpm_base": {
+      "type": "number"
+    },
+    "rpm_used": {
+      "type": "number"
+    },
+    "rpm_low": {
+      "type": "number"
+    },
+    "rpm_high": {
+      "type": "number"
+    },
+    "rpm_auto": {
+      "type": "boolean"
+    },
+    "rpm_reason": {
+      "type": "string"
+    },
+    "monthly_views": {
+      "type": "number"
+    },
+    "monthly_revenue": {
+      "type": "number"
+    },
+    "bent_revenue": {
+      "type": "number"
+    },
+    "cost_per_video": {
+      "type": "number"
+    },
+    "monthly_cost": {
+      "type": "number"
+    },
+    "monthly_profit": {
+      "type": "number"
+    },
+    "analysis": {
+      "type": "string"
+    },
+    "ai_model": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "channel_url"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {}
+  }
+}

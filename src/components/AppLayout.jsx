@@ -1,5 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
-import { Captions, Compass, Frame, History as HistoryIcon, ScrollText, Settings as SettingsIcon, Type as TypeIcon } from "lucide-react";
+import { Captions, Compass, Crosshair, Frame, History as HistoryIcon, ScrollText, Settings as SettingsIcon, Type as TypeIcon } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/utils";
 
@@ -11,6 +11,7 @@ const NAV = [
   { label: "Titles", to: "/titles", icon: TypeIcon },
   { label: "Scripts", to: "/scripts", icon: ScrollText },
   { label: "Transcripts", to: "/transcripts", icon: Captions },
+  { label: "Competitors", to: "/competitors", icon: Crosshair },
   { label: "History", to: "/history", icon: HistoryIcon },
   { label: "Settings", to: "/settings", icon: SettingsIcon },
 ];
@@ -74,9 +75,9 @@ export default function AppLayout({ children }) {
       </aside>
 
       <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-md lg:hidden">
-        <div className="flex h-16 items-center justify-between px-4">
+        <div className="flex h-16 items-center gap-3 px-4">
           <Brand />
-          <nav className="flex items-center gap-1">
+          <nav className="flex min-w-0 flex-1 items-center justify-end gap-1 overflow-x-auto">
             {NAV.map((item) => (
               <NavLink
                 key={item.to}
