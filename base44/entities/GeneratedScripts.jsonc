@@ -1,0 +1,56 @@
+{
+  "name": "GeneratedScripts",
+  "type": "object",
+  "properties": {
+    "source_excerpt": {
+      "type": "string"
+    },
+    "source_word_count": {
+      "type": "number"
+    },
+    "bend": {
+      "type": "string"
+    },
+    "length_minutes": {
+      "type": "number"
+    },
+    "script": {
+      "type": "string"
+    },
+    "word_count": {
+      "type": "number"
+    },
+    "carried_beats": {
+      "type": "string"
+    },
+    "ai_model": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "bend"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

@@ -8,6 +8,7 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
 // Add page imports here
 import AppLayout from '@/components/AppLayout';
+import ScriptGenerator from '@/pages/ScriptGenerator';
 import Validator from '@/pages/Validator';
 import ThumbnailValidator from '@/pages/ThumbnailValidator';
 import TitleValidator from '@/pages/TitleValidator';
@@ -47,6 +48,7 @@ const AuthenticatedApp = () => {
     <AppLayout>
       <Routes>
         <Route path="/" element={<Validator />} />
+        <Route path="/generate" element={<ScriptGenerator />} />
         <Route path="/thumbnails" element={<ThumbnailValidator />} />
         <Route path="/titles" element={<TitleValidator />} />
         <Route path="/scripts" element={<ScriptValidator />} />
